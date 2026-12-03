@@ -33,11 +33,19 @@ class DatabaseSeeder extends Seeder
             'role' => 'mahasiswa',
         ]);
 
-        foreach (['Gedung A', 'Lapangan Basket', 'Masjid Kampus'] as $nama) {
-            Lokasi::create(['nama' => $nama]);
+        $lokasi = [
+            ['nama' => 'Lapangan', 'jenis' => 'lapangan'],
+            ['nama' => 'Gedung J', 'jenis' => 'gedung'],
+            ['nama' => 'Masjid', 'jenis' => 'masjid'],
+            ['nama' => 'Kantin', 'jenis' => 'lainnya'],
+            ['nama' => 'Parkiran', 'jenis' => 'lainnya'],
+        ];
+
+        foreach ($lokasi as $item) {
+            Lokasi::create($item);
         }
 
-        foreach (['Listrik', 'Air', 'Bangunan', 'Furnitur'] as $nama) {
+        foreach (['Ruang Kelas', 'Keamanan', 'Kelistrikan', 'Jaringan', 'Bangunan', 'Lainnya'] as $nama) {
             KategoriFasilitas::create(['nama' => $nama]);
         }
     }

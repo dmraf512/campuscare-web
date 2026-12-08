@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LokasiController;
+use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -21,6 +22,7 @@ Route::middleware('auth')->group(function () {
         return match (auth()->user()->role) {
             'admin' => redirect()->route('admin.dashboard'),
             'petugas' => redirect()->route('petugas.dashboard'),
+            'mahasiswa' => redirect()->route('laporan.create'),
             default => redirect()->route('mahasiswa.dashboard'),
         };
     })->name('dashboard');
@@ -53,6 +55,22 @@ Route::middleware('auth')->group(function () {
         Route::get('/mahasiswa/dashboard', function () {
             return view('dashboard.mahasiswa');
         })->name('mahasiswa.dashboard');
+
+        Route::get('/mahasiswa/laporan/create', 
+            [LaporanController::class, 'create']
+        )->name('laporan.create');
+
+        Route::post('/mahasiswa/laporan',
+            [LaporanController::class, 'store']
+        )->name('laporan.store');
+
+        Route::get('/mahasiswa/laporan',
+            [LaporanController::class, 'index']
+        )->name('laporan.index');
+
+        Route::get('/mahasiswa/laporan/{id}',
+            [LaporanController::class, 'show']
+        )->name('laporan.show');
     });
 });
 

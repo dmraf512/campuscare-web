@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Lokasi;
+use App\Models\KategoriFasilitas;
 
 class Laporan extends Model
 {
@@ -12,6 +14,7 @@ class Laporan extends Model
         'petugas_id',
         'lokasi_id',
         'kategori_fasilitas_id',
+        'nama_fasilitas',
         'judul',
         'deskripsi',
         'foto',
@@ -26,7 +29,7 @@ class Laporan extends Model
     }
     public function lokasi()
     {
-        return $this->belongsTo(Lokasi::class);
+        return $this->belongsTo(Lokasi::class, 'lokasi_id');
     }
     public function kategori()
     {

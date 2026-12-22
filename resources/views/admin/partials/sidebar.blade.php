@@ -32,7 +32,7 @@
     }
 
     .admin-nav-link:hover {
-        background: rgba(255,255,255,.09);
+        background: rgba(255, 255, 255, .09);
         color: white;
     }
 
@@ -85,18 +85,28 @@
 
     <nav class="flex flex-col gap-2">
         <a href="{{ route('admin.dashboard') }}"
-           class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+            class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
             <span>▦</span> Dashboard
         </a>
 
         <a href="{{ route('admin.users.index') }}"
-           class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+            class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
             <span>♙</span> Manajemen User
         </a>
 
         <a href="{{ route('admin.lokasi.index') }}"
-           class="admin-nav-link {{ request()->routeIs('admin.lokasi.*') ? 'active' : '' }}">
+            class="admin-nav-link {{ request()->routeIs('admin.lokasi.*') ? 'active' : '' }}">
             <span>⌖</span> Manajemen Lokasi
+        </a>
+
+        <a href="{{ route('kelola.laporan.index') }}"
+            class="admin-nav-link {{ request()->routeIs('kelola.laporan.*') ? 'active' : '' }}">
+            <span>✎</span> Kelola Laporan
+        </a>
+
+        <a href="{{ route('kelola.tracking') }}"
+            class="admin-nav-link {{ request()->routeIs('kelola.tracking') ? 'active' : '' }}">
+            <span>◎</span> Tracking Lokasi
         </a>
     </nav>
 

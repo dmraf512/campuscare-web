@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LokasiController;
+use App\Http\Controllers\KelolaLaporanController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', function () {
-        return match (auth()->user()->role) {
+        return match (request()->user()->role) {
             'admin' => redirect()->route('admin.dashboard'),
             'petugas' => redirect()->route('petugas.dashboard'),
             'mahasiswa' => redirect()->route('laporan.create'),
@@ -45,10 +46,18 @@ Route::middleware('auth')->group(function () {
         Route::delete('/admin/lokasi/{lokasi}', [LokasiController::class, 'destroy'])->name('admin.lokasi.destroy');
     });
 
+    // Bagian Anggota 3: kelola laporan (petugas dan admin)
+    Route::middleware('role:petugas,admin')->prefix('kelola')->name('kelola.')->group(function () {
+        Route::get('/dashboard', [KelolaLaporanController::class, 'dashboard'])->name('dashboard');
+        Route::get('/laporan', [KelolaLaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/{laporan}', [KelolaLaporanController::class, 'show'])->name('laporan.show');
+        Route::put('/laporan/{laporan}', [KelolaLaporanController::class, 'update'])->name('laporan.update');
+        Route::get('/tracking', [KelolaLaporanController::class, 'tracking'])->name('tracking');
+    });
+
     Route::middleware('role:petugas')->group(function () {
-        Route::get('/petugas/dashboard', function () {
-            return view('dashboard.petugas');
-        })->name('petugas.dashboard');
+        Route::get('/petugas/dashboard', [KelolaLaporanController::class, 'dashboard'])
+            ->name('petugas.dashboard');
     });
 
     Route::middleware('role:mahasiswa')->group(function () {
@@ -56,21 +65,10 @@ Route::middleware('auth')->group(function () {
             return view('dashboard.mahasiswa');
         })->name('mahasiswa.dashboard');
 
-        Route::get('/mahasiswa/laporan/create', 
-            [LaporanController::class, 'create']
-        )->name('laporan.create');
-
-        Route::post('/mahasiswa/laporan',
-            [LaporanController::class, 'store']
-        )->name('laporan.store');
-
-        Route::get('/mahasiswa/laporan',
-            [LaporanController::class, 'index']
-        )->name('laporan.index');
-
-        Route::get('/mahasiswa/laporan/{id}',
-            [LaporanController::class, 'show']
-        )->name('laporan.show');
+        Route::get('/mahasiswa/laporan/create', [LaporanController::class, 'create'])->name('laporan.create');
+        Route::post('/mahasiswa/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+        Route::get('/mahasiswa/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/mahasiswa/laporan/{id}', [LaporanController::class, 'show'])->name('laporan.show');
     });
 });
 

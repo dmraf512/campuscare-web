@@ -67,7 +67,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/mahasiswa/laporan/create', [LaporanController::class, 'create'])->name('laporan.create');
         Route::post('/mahasiswa/laporan', [LaporanController::class, 'store'])->name('laporan.store');
-        Route::get('/mahasiswa/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/mahasiswa/laporan', [LaporanController::class, 'index'])->name('mahasiswa.laporan.index');
         Route::get('/mahasiswa/laporan/{id}', [LaporanController::class, 'show'])->name('laporan.show');
     });
 });

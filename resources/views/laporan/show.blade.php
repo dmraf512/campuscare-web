@@ -58,7 +58,7 @@
     </div>
 @endif
 
-<a href="{{ route('laporan.index') }}" class="btn">
+<a href="{{ route('mahasiswa.laporan.index') }}" class="btn">
     Kembali ke Cek Status
 </a>
 

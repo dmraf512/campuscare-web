@@ -50,7 +50,7 @@ class LaporanController extends Controller
             'status' => 'Terima'
         ]);
 
-        return redirect()->route('laporan.index')
+        return redirect()->route('mahasiswa.laporan.index')
             ->with('succes', 'Laporan berhasil dikirim!');
     }
 

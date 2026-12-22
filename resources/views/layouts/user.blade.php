@@ -195,8 +195,8 @@
                 ▣ Pelaporan
             </a>
 
-            <a href="{{ route('laporan.index') }}"
-               class="{{ request()->routeIs('laporan.index') ? 'active' : '' }}">
+            <a href="{{ route('mahasiswa.laporan.index') }}"
+               class="{{ request()->routeIs('mahasiswa.laporan.index') ? 'active' : '' }}">
                 ◷ Cek Status
             </a>
         </nav>

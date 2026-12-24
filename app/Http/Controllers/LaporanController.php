@@ -6,11 +6,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Laporan;
 use App\Models\Lokasi;
-Use App\Models\KategoriFasilitas;
+use App\Models\KategoriFasilitas;
 
-class LaporanController extends Controller 
+class LaporanController extends Controller
+{
+    public function index()
     {
-    public function index(){
         $laporan = Laporan::where('user_id', auth()->id())
             ->latest()->get();
         return view('laporan.index', compact('laporan'));
@@ -36,11 +37,12 @@ class LaporanController extends Controller
 
         $foto = null;
 
-        if ($request->hasFile('foto')){
+        if ($request->hasFile('foto')) {
             $foto = $request->file('foto')->store('laporan', 'public');
         }
 
         Laporan::create([
+            'judul' => $request->nama_fasilitas,
             'user_id' => auth()->id(),
             'lokasi_id' => $request->lokasi_id,
             'kategori_fasilitas_id' => $request->kategori_fasilitas_id,
@@ -58,7 +60,7 @@ class LaporanController extends Controller
     {
         $laporan = Laporan::where('user_id', auth()->id())
             ->findOrFail($id);
-        
+
         return view('laporan.show', compact('laporan'));
     }
 }
